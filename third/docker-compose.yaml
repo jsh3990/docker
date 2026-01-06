@@ -1,0 +1,27 @@
+services: # 동작시킬 컨테이너 들을 작성
+    server1: # 컨테이너의 이름
+        build: # 빌드시킬 도커파일의 위치
+            C:\Users\user\Desktop\course\jsp\spring-myweb
+        ports: # 컨테이너 포트포워딩 8282 -> 컨테이너 8282실행시킴
+            - "8282:8282"
+        volumes: # 볼륨설정
+            - demo-volume:/upload
+        networks: # 네트워크 지정
+            - test-network
+        depends_on:
+            - demo-mysql # demo-mysql이 먼저 켜진 후에 동작하게 함
+
+    demo-mysql: # 두번째 컨테이너 명
+        image: "mysql:8.0.41" # 도커허브에서 받을 이미지
+        ports:
+            - "3308:3306"
+        networks:
+            - test-network
+        environment: # 서비스에 전달된 환경변수
+            MYSQL_ROOT_PASSWORD: "1234"
+
+volumes: # 생성할 볼륨명
+    demo-volume: {}
+networks: # 생성할 네트워크명
+    test-network: {} 
+            
